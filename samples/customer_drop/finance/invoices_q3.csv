@@ -1,0 +1,5 @@
+invoice_id;vendor;issue_date;due_date;amount;currency;status;notes
+INV-30117;Polar Route Carriers Inc.;2026-07-01;2026-07-31;48500.00;USD;paid;
+INV-30188;Polar Route Carriers Inc.;2026-08-01;2026-08-31;51210.40;USD;paid;fuel surcharge spike
+INV-30254;Polar Route Carriers Inc.;2026-09-01;2026-10-01;53980.15;USD;disputed;excursion credit of $2,500 not applied
+EU-7781;Kältetechnik Nord GmbH;2026-09-12;2026-10-12;8940.00;EUR;open;compressor service – Fresno DC

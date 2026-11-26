@@ -1,0 +1,17 @@
+From: Accounts Payable <ap@halcyon-coldchain.example>
+To: billing@polarroute.example
+Subject: Dispute: invoice INV-30254
+Date: Fri, 02 Oct 2026 14:15:00 -0700
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hello Polar Route billing team,</p>
+<p>We are disputing invoice <b>INV-30254</b> for $53,980.15 dated 2026-09-01.</p>
+<ul>
+<li>The $2,500.00 excursion credit for trailer 4471 (Sept 14) was not applied.</li>
+<li>The fuel surcharge uses the August DOE index instead of September.</li>
+</ul>
+<p>Please issue a corrected invoice by October 16, 2026. Payment is on hold until then.</p>
+<p>Regards,<br>Halcyon Cold Chain LLC, Accounts Payable</p>
+</body></html>
