@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Test
+        run: pytest -q
+      - name: Smoke test the CLI on the sample data drop
+        run: |
+          arktech --db /tmp/ci.db ingest samples/customer_drop --extractor heuristic --report report.json
+          arktech --db /tmp/ci.db search "temperature excursion credit"
+          python -c "import json; t = json.load(open('report.json'))['totals']; assert t['ingested'] == 6, t"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t arktech-ingest .
+      - name: Ingest samples inside the container
+        run: docker run --rm arktech-ingest arktech ingest samples/customer_drop --extractor heuristic
